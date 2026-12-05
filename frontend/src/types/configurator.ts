@@ -21,7 +21,7 @@ export const CONFIGURATOR_STEPS: StepDefinition[] = [
   { id: 'exterior', order: 2, label: '2. Külső', description: 'Fényezés, felnik és optikai elemek' },
   { id: 'interior', order: 3, label: '3. Belső', description: 'Utastér kárpitozása' },
   { id: 'extras', order: 4, label: '4. Extrák', description: 'Kényelmi csomagok és technológia' },
-  { id: 'summary', order: 5, label: '5. Összegzés', description: 'Áttekintés, validáció és mentés' },
+  { id: 'summary', order: 5, label: '5. Összegzés', description: 'Áttekintés és mentés' },
 ];
 
 export interface OptionDto {

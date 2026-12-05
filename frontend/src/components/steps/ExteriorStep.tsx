@@ -21,15 +21,15 @@ export const ExteriorStep: React.FC = () => {
       <div>
         <h2 className="text-xl font-bold text-slate-900">2. Lépés: Külső megjelenés</h2>
         <p className="text-sm text-slate-600 mt-1">
-          Válasszon fényezést, felnit és opcionális külső optikai elemeket. A külső opciók azonnal
-          frissítik a jobb oldali 2D előnézet rétegeit.
+          Válasszon fényezést, felnit és opcionális külső optikai elemeket. A választott opciók
+          azonnal megjelennek a jobb oldali előnézeten.
         </p>
       </div>
 
       {/* Fényezés (Egyszeres választás, z-index: 20) */}
       <div className="space-y-2.5">
         <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">
-          Fényezés (1 választható, z-index: 20)
+          Fényezés (1 választható)
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {colors.map((color) => {
@@ -61,7 +61,7 @@ export const ExteriorStep: React.FC = () => {
       {/* Felnik (Egyszeres választás, z-index: 30) */}
       <div className="space-y-2.5">
         <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">
-          Felnik (1 választható, z-index: 30)
+          Felnik (1 választható)
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {rims.map((rim) => {
@@ -93,7 +93,7 @@ export const ExteriorStep: React.FC = () => {
       {/* Külső optikai elemek (Többszörös választás, kizárás ellenőrzéssel, z-index: 40) */}
       <div className="space-y-2.5">
         <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">
-          Külső optikai és funkcionális elemek (z-index: 40)
+          Külső optikai és funkcionális elemek
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {opticalExtras.map((opt) => {
