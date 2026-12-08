@@ -44,13 +44,9 @@ export const EngineStep: React.FC = () => {
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-900">{engine.name}</span>
-                {hasConflict ? (
+                {hasConflict && (
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-red-200 text-red-900">
                     ⚠ Ütközés
-                  </span>
-                ) : (
-                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-                    ID: {engine.id}
                   </span>
                 )}
               </div>

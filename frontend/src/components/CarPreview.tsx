@@ -44,62 +44,26 @@ const LayeredCarCanvas: React.FC<{ layers: LayerPreviewDto[] }> = React.memo(({ 
   );
 
   return (
-    <div className="space-y-3">
-      <div
-        data-testid="car-preview-canvas"
-        className="relative w-full aspect-2/1 rounded-xl bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 border border-slate-200 overflow-hidden shadow-inner"
-      >
-        {/* Fix alap karosszéria réteg (z-index: 10) */}
+    <div
+      data-testid="car-preview-canvas"
+      className="relative w-full aspect-2/1 rounded-xl bg-gradient-to-b from-slate-100 via-slate-50 to-slate-200 border border-slate-200 overflow-hidden shadow-inner"
+    >
+      {/* Fix alap karosszéria réteg (z-index: 10) */}
+      <CarLayerImage
+        src="/layers/base-body.svg"
+        alt="Alap karosszéria"
+        zIndex={10}
+      />
+
+      {/* Dinamikus külső opciós rétegek (z-index: 20 -> 30 -> 40, determinisztikus sorrendben) */}
+      {sortedLayers.map((layer) => (
         <CarLayerImage
-          src="/layers/base-body.svg"
-          alt="Alap karosszéria (z-index: 10)"
-          zIndex={10}
+          key={`${layer.optionId}-${layer.zIndex}`}
+          src={layer.layerImageUrl}
+          alt={layer.optionName}
+          zIndex={layer.zIndex}
         />
-
-        {/* Dinamikus külső opciós rétegek (z-index: 20 -> 30 -> 40, determinisztikus sorrendben) */}
-        {sortedLayers.map((layer) => (
-          <CarLayerImage
-            key={`${layer.optionId}-${layer.zIndex}`}
-            src={layer.layerImageUrl}
-            alt={`${layer.optionName} (z-index: ${layer.zIndex})`}
-            zIndex={layer.zIndex}
-          />
-        ))}
-
-        {/* Z-index rétegjelző badge a vászon sarkában */}
-        <div
-          style={{ zIndex: 50 }}
-          className="absolute top-2.5 right-2.5 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-mono px-2.5 py-1 rounded-md"
-        >
-          1 alap + {sortedLayers.length} dinamikus réteg
-        </div>
-      </div>
-
-      {/* Aktív CSS z-index réteg-hierarchia áttekintés */}
-      <div className="bg-slate-50 rounded-lg border border-slate-200 p-2.5">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-          Aktív 2D réteg-hierarchia (CSS z-index)
-        </div>
-        <ul className="space-y-1 text-xs">
-          <li className="flex items-center justify-between text-slate-600 bg-white px-2 py-1 rounded border border-slate-200">
-            <span className="font-medium">Alap karosszéria</span>
-            <span className="font-mono text-[11px] text-slate-500">
-              z-index: 10 (/layers/base-body.svg)
-            </span>
-          </li>
-          {sortedLayers.map((layer) => (
-            <li
-              key={layer.optionId}
-              className="flex items-center justify-between text-slate-800 bg-white px-2 py-1 rounded border border-indigo-100"
-            >
-              <span className="font-semibold text-indigo-950">{layer.optionName}</span>
-              <span className="font-mono text-[11px] text-indigo-700">
-                z-index: {layer.zIndex} ({layer.layerImageUrl})
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      ))}
     </div>
   );
 });
@@ -113,15 +77,7 @@ export const CarPreview: React.FC = () => {
       {/* 2D Rétegelt Jármű Előnézet (Fixen látható a fülváltások során is) */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">Élő 2D Rétegelt Előnézet</h2>
-            <p className="text-xs text-slate-500">
-              Fülváltáskor is megmaradó, `z-index` alapú SVG rétegek
-            </p>
-          </div>
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
-            z:10 → z:20 → z:30 → z:40
-          </span>
+          <h2 className="text-base font-bold text-slate-900">Élő előnézet</h2>
         </div>
 
         <LayeredCarCanvas layers={visualLayers} />
@@ -171,18 +127,16 @@ export const CarPreview: React.FC = () => {
             {/* Validációs állapot jelzése */}
             {evaluation.isValid ? (
               <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-800 font-medium">
-                ✓ A konfiguráció érvényes (`IsValid = true`).
+                ✓ A konfiguráció érvényes.
               </div>
             ) : (
               <div className="rounded-lg bg-red-50 border border-red-300 p-3 space-y-1.5">
                 <div className="text-xs font-bold text-red-800">
-                  ⚠ Ütközés vagy hiányzó előfeltétel (`IsValid = false`):
+                  ⚠ Ütközés vagy hiányzó előfeltétel:
                 </div>
                 <ul className="list-disc list-inside text-xs text-red-700 space-y-1">
                   {evaluation.errors.map((err, idx) => (
-                    <li key={`${err.code}-${idx}`}>
-                      <span className="font-mono font-semibold">[{err.code}]</span> {err.message}
-                    </li>
+                    <li key={`${err.code}-${idx}`}>{err.message}</li>
                   ))}
                 </ul>
               </div>

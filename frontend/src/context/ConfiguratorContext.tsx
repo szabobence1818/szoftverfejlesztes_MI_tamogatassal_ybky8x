@@ -108,7 +108,7 @@ export const ConfiguratorProvider: React.FC<{ children: React.ReactNode }> = ({ 
 
   const [currentUser, setCurrentUser] = useState<UserSession>({
     userId: null,
-    displayName: 'Vendég (Kijelentkezve)',
+    displayName: 'Vendég',
     token: null,
     isGuest: true,
   });
@@ -317,7 +317,7 @@ export const ConfiguratorProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const logoutToGuest = useCallback(() => {
     setCurrentUser({
       userId: null,
-      displayName: 'Vendég (Kijelentkezve)',
+      displayName: 'Vendég',
       token: null,
       isGuest: true,
     });
@@ -471,4 +471,17 @@ export function useConfigurator(): ConfiguratorContextValue {
 
 export function formatHuf(amount: number): string {
   return `${amount.toLocaleString('hu-HU')} Ft`;
+}
+
+export function formatUserErrorMessage(error: unknown, fallback: string): string {
+  const raw = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
+  if (!raw.trim()) return fallback;
+
+  const cleaned = raw
+    .replace(/^HTTP\s*\d{3}\s*:\s*/i, '')
+    .replace(/\s*\((?:HTTP\s*)?\d{3}[^)]*\)/gi, '')
+    .replace(/\s+\./g, '.')
+    .trim();
+
+  return cleaned || fallback;
 }

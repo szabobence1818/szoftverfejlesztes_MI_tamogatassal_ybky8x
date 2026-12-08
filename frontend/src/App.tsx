@@ -6,7 +6,11 @@ import { ExteriorStep } from './components/steps/ExteriorStep';
 import { ExtrasStep } from './components/steps/ExtrasStep';
 import { InteriorStep } from './components/steps/InteriorStep';
 import { SummaryStep } from './components/steps/SummaryStep';
-import { ConfiguratorProvider, useConfigurator } from './context/ConfiguratorContext';
+import {
+  ConfiguratorProvider,
+  formatUserErrorMessage,
+  useConfigurator,
+} from './context/ConfiguratorContext';
 import { CONFIGURATOR_STEPS } from './types/configurator';
 
 const ConfiguratorShell: React.FC = () => {
@@ -40,25 +44,20 @@ const ConfiguratorShell: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
-      {/* Fejléc és Mock Bejelentkezés szimuláció (Vendég vs. Bejelentkezett felhasználók JWT tokennel) */}
+      {/* Fejléc és profilváltó */}
       <header className="bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-lg font-extrabold tracking-tight">Egyedi Autó Konfigurátor</h1>
             <p className="text-xs text-slate-400">
-              5 lépéses konfigurátor 2D rétegelt előnézettel és valós idejű validációval
+              Állítsa össze egyedi autóját 5 egyszerű lépésben
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <div className="mr-2 flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded border border-slate-700">
-              <span className="text-slate-400">Státusz:</span>
+              <span className="text-slate-400">Aktív profil:</span>
               <span className="font-bold text-white">{currentUser.displayName}</span>
-              {currentUser.token && (
-                <span className="font-mono text-[10px] text-emerald-400 ml-1">
-                  [{currentUser.token}]
-                </span>
-              )}
             </div>
 
             <button
@@ -70,31 +69,31 @@ const ConfiguratorShell: React.FC = () => {
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              Vendég mód (401 teszt)
+              Vendég mód
             </button>
 
             <button
               type="button"
-              onClick={() => loginAsMockUser('user-1', 'Kovács János (user-1)')}
+              onClick={() => loginAsMockUser('user-1', 'Kovács János')}
               className={`px-2.5 py-1 rounded font-semibold cursor-pointer transition-colors ${
                 currentUser.userId === 'user-1'
                   ? 'bg-indigo-500 text-white'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              Mock Belépés: Kovács János
+              Kovács János
             </button>
 
             <button
               type="button"
-              onClick={() => loginAsMockUser('user-2', 'Nagy Anna (user-2)')}
+              onClick={() => loginAsMockUser('user-2', 'Nagy Anna')}
               className={`px-2.5 py-1 rounded font-semibold cursor-pointer transition-colors ${
                 currentUser.userId === 'user-2'
                   ? 'bg-indigo-500 text-white'
                   : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
               }`}
             >
-              Mock Belépés: Nagy Anna (403 teszt)
+              Nagy Anna
             </button>
           </div>
         </div>
@@ -107,7 +106,8 @@ const ConfiguratorShell: React.FC = () => {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {apiError && (
           <div className="mb-4 rounded-lg bg-amber-50 border border-amber-300 px-4 py-3 text-xs text-amber-900">
-            <strong>Backend kapcsolat információ:</strong> {apiError}
+            <strong>Kapcsolati hiba:</strong>{' '}
+            {formatUserErrorMessage(apiError, 'Nem sikerült kapcsolódni a szerverhez.')}
           </div>
         )}
 
@@ -115,7 +115,7 @@ const ConfiguratorShell: React.FC = () => {
           <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 shadow-xs space-y-6">
             {isLoadingOptions ? (
               <div className="py-12 text-center text-sm text-slate-500">
-                Opciók betöltése a backendről...
+                Opciók betöltése...
               </div>
             ) : (
               renderActiveStep()
